@@ -113,6 +113,50 @@
     .app-post{border:1px solid #edf1f4;border-radius:7px;padding:9px;margin-top:13px}.app-post b{display:block;width:45%;height:6px;border-radius:4px;background:#b6e3f8;margin-bottom:8px}.app-post span{display:block;height:5px;width:80%;border-radius:4px;background:#edf3f7;margin:5px 0}
     .app-post span:last-child{width:55%}
     .project-stamp{position:absolute;right:28px;bottom:27px;font:10px "DM Mono",monospace;letter-spacing:1px;color:#367fa5}
+    .work-group-label{display:flex;align-items:center;gap:18px;margin:5px 0 22px;color:#9eb6c9;font:10px "DM Mono",monospace;letter-spacing:1.5px}
+    .work-group-label i{height:1px;background:rgba(205,226,240,.17);flex:1}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+    .portfolio-card{background:#18344f;border:1px solid rgba(208,231,247,.13);border-radius:12px;overflow:hidden;min-width:0;transition:transform .25s,border-color .25s}
+    .portfolio-card:hover{transform:translateY(-4px);border-color:rgba(142,215,250,.45)}
+    .portfolio-featured{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+    .portfolio-art{min-height:190px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column}
+    .portfolio-featured .portfolio-art{min-height:340px}
+    .teabuzz-art{background:linear-gradient(145deg,#e8f8ff,#a9ddf4);color:#17344c}
+    .transfer-art{background:linear-gradient(145deg,#f4e9ff,#cbb4ef);color:#33234e}
+    .spotly-art{background:linear-gradient(145deg,#fff0e8,#f5c8b4);color:#55352d}
+    .web-art{background:linear-gradient(145deg,#e8f4ed,#b7d8c4);color:#254b3a}
+    .portfolio-number{position:absolute;left:20px;top:18px;font:11px "DM Mono",monospace;opacity:.65}
+    .portfolio-wordmark{font:800 clamp(48px,7vw,76px) Manrope,sans-serif;letter-spacing:-5px}
+    .portfolio-wordmark span{color:#e6535d}.portfolio-wordmark b{font:12px Manrope;vertical-align:top;letter-spacing:0}
+    .portfolio-monogram{font:800 65px Manrope,sans-serif;letter-spacing:-4px}
+    .portfolio-monogram span{color:#e6535d}
+    .spotly-art .portfolio-monogram{font-size:57px;letter-spacing:-3px}
+    .spotly-art .portfolio-monogram span{color:#b66b52}
+    .portfolio-art-caption{position:absolute;bottom:18px;left:20px;font:9px "DM Mono",monospace;letter-spacing:1.3px;opacity:.7}
+    .web-art-lines{width:58%;padding:18px;background:rgba(255,255,255,.72);border:1px solid rgba(37,75,58,.12);border-radius:8px;box-shadow:0 18px 45px rgba(37,75,58,.12);transform:rotate(-4deg)}
+    .web-art-lines i{display:block;height:6px;width:75%;border-radius:5px;background:#c8d9cf;margin:9px 0}
+    .web-art-lines i:first-child{width:42%;height:10px;background:#8eb69b}
+    .web-art-lines b{display:block;height:42px;border-radius:4px;background:#d9e9de;margin-top:15px}
+    .portfolio-copy{padding:25px 27px 27px}
+    .portfolio-featured .portfolio-copy{padding:38px 40px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+    .portfolio-type{font:9px "DM Mono",monospace;letter-spacing:1.2px;color:#9bb5ca;margin-bottom:13px}
+    .portfolio-copy h3{font:800 25px Manrope,sans-serif;letter-spacing:-.8px;margin:0 0 10px;color:#fff}
+    .portfolio-featured .portfolio-copy h3{font-size:38px}
+    .portfolio-copy p,.venture-card p{font-size:12px;line-height:1.8;color:#b0c0ce;margin:0}
+    .portfolio-featured .portfolio-copy p{font-size:13px;max-width:470px}
+    .portfolio-copy .project-pills{margin:17px 0 0}
+    .portfolio-meta{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:22px;padding-top:17px;border-top:1px solid rgba(211,230,243,.13);width:100%;font:700 11px Manrope,sans-serif;color:#e7f2f9}
+    .portfolio-meta small{display:block;color:#91a9bc;font:9px "DM Mono",monospace;margin-top:5px}
+    .portfolio-meta .text-link{margin:0}
+    .ventures-label{margin-top:48px}
+    .venture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+    .venture-card{padding:25px 27px;background:rgba(255,255,255,.045);border:1px solid rgba(208,231,247,.13);border-radius:10px}
+    .venture-top{display:flex;justify-content:space-between;align-items:center;font:9px "DM Mono",monospace;letter-spacing:1.2px;color:#9bb5ca;margin-bottom:25px}
+    .venture-top b{font-weight:400;color:#ef9a9e}
+    .venture-card h3{font:700 20px Manrope,sans-serif;margin:0 0 9px}
+    .venture-proof{margin-top:20px;padding-top:14px;border-top:1px solid rgba(211,230,243,.13);font:700 20px Manrope;color:#fff}
+    .venture-proof span{font:10px "DM Mono",monospace;color:#9bb5ca;margin-left:5px}
+    .work-footnote{font-size:11px;color:#90a8bb;margin:24px 0 0}
     .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
     .skill-card{padding:25px 24px 27px;border:1px solid var(--line);background:#fff;border-radius:9px;transition:transform .25s,border-color .25s,box-shadow .25s}
     .skill-card:hover{transform:translateY(-5px);border-color:#b5dff3;box-shadow:0 16px 35px rgba(35,105,145,.07)}
@@ -141,7 +185,7 @@
     @keyframes spin{to{transform:rotate(360deg)}}
     @keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(-3deg)}}
     @media(max-width:850px){.hero{grid-template-columns:1fr;gap:25px;padding:75px 0 65px}.hero-art{min-height:430px}.hero:before{right:-280px}.about-grid{gap:35px}.project-info{padding:32px}.contact-panel{padding:45px}.navlinks{gap:19px}}
-    @media(max-width:650px){.wrap{width:min(100% - 36px,var(--max))}nav{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 24px 25px;background:#f8fbff;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:19px}.navlinks.open{display:flex}.hero{padding-top:62px;min-height:auto}h1{font-size:51px;letter-spacing:-3.3px}.hero-copy{font-size:15px}.hero-art{min-height:390px}.orbit{width:350px;height:350px}.orbit.two{width:285px;height:285px}.portrait-card{height:335px}.monogram{font-size:110px}.tag-one{right:-2px;top:55px}.tag-two{left:-2px;bottom:55px}.side-note{right:-8px}.strip-inner{padding:20px 0;align-items:flex-start;flex-direction:column;gap:13px}.stack{gap:13px 20px}.stack span{font-size:11px}section{padding:78px 0}.section-head{display:block;margin-bottom:32px}.section-intro{margin-top:17px}.about-grid{grid-template-columns:1fr;gap:25px}.about-text{font-size:15px}.facts{gap:8px}.fact{padding:13px}.fact b{font-size:19px}.fact span{font-size:10px}.project-card{grid-template-columns:1fr}.project-info{padding:28px;min-height:360px}.project-info h3{font-size:33px}.project-visual{min-height:300px}.skills-grid{grid-template-columns:1fr 1fr;gap:10px}.skill-card{padding:19px 16px}.skill-card h3{font-size:15px}.timeline{grid-template-columns:1fr}.contact{padding:78px 0}.contact-panel{padding:33px 25px;display:block}.contact-panel h2{font-size:35px}.contact-actions{margin-top:25px}.contact-panel:after{right:-160px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{gap:17px}}
+    @media(max-width:650px){.wrap{width:min(100% - 36px,var(--max))}nav{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 24px 25px;background:#f8fbff;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:19px}.navlinks.open{display:flex}.hero{padding-top:62px;min-height:auto}h1{font-size:51px;letter-spacing:-3.3px}.hero-copy{font-size:15px}.hero-art{min-height:390px}.orbit{width:350px;height:350px}.orbit.two{width:285px;height:285px}.portrait-card{height:335px}.monogram{font-size:110px}.tag-one{right:-2px;top:55px}.tag-two{left:-2px;bottom:55px}.side-note{right:-8px}.strip-inner{padding:20px 0;align-items:flex-start;flex-direction:column;gap:13px}.stack{gap:13px 20px}.stack span{font-size:11px}section{padding:78px 0}.section-head{display:block;margin-bottom:32px}.section-intro{margin-top:17px}.about-grid{grid-template-columns:1fr;gap:25px}.about-text{font-size:15px}.facts{gap:8px}.fact{padding:13px}.fact b{font-size:19px}.fact span{font-size:10px}.portfolio-grid{grid-template-columns:1fr}.portfolio-featured{grid-column:auto;grid-template-columns:1fr}.portfolio-featured .portfolio-art{min-height:250px}.portfolio-featured .portfolio-copy{padding:28px}.portfolio-featured .portfolio-copy h3{font-size:33px}.portfolio-art{min-height:170px}.portfolio-copy{padding:24px}.venture-grid{grid-template-columns:1fr}.ventures-label{margin-top:38px}.skills-grid{grid-template-columns:1fr 1fr;gap:10px}.skill-card{padding:19px 16px}.skill-card h3{font-size:15px}.timeline{grid-template-columns:1fr}.contact{padding:78px 0}.contact-panel{padding:33px 25px;display:block}.contact-panel h2{font-size:35px}.contact-actions{margin-top:25px}.contact-panel:after{right:-160px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{gap:17px}}
     @media(max-width:390px){h1{font-size:45px}.skills-grid{grid-template-columns:1fr}.hero-art{transform:scale(.94);margin:0 -12px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
@@ -197,13 +241,13 @@
       <div class="about-grid">
         <div class="about-aside reveal"><strong>Think clearly.<br>Build deliberately.</strong><span>MY APPROACH TO TECHNOLOGY</span></div>
         <div class="about-text reveal delay-1">
-          <p>I'm a <strong>Computer Science undergraduate</strong> with a strong interest in software development, entrepreneurship, and building products from the ground up.</p>
-          <p>As the founder and developer of <strong>TeaBuzz</strong>, a student-focused social platform, I've been involved in turning an idea into a live product — from application development and backend integration to releases, infrastructure, and user growth.</p>
-          <p>I'm especially interested in the space where technology meets people: creating digital tools that feel considered, work reliably, and make a practical difference.</p>
+          <p>I'm <strong>Kudakwashe Kayde Dhani</strong> — an entrepreneur, software developer and web developer, and the founder of <strong>Blackish Technologies</strong>, an independent venture I've been building for around four years.</p>
+          <p>My work moves between technology and business. I've designed and developed websites for clients, built mobile applications and digital products, and explored opportunities in education consultancy and international trade.</p>
+          <p>I enjoy taking an idea from an early conversation to something people can actually use. That means thinking about the problem, building the product, working through the technical details, and finding ways to get it into people's hands.</p>
           <div class="facts">
-            <div class="fact"><b>01</b><span>Live product founded</span></div>
-            <div class="fact"><b>End–to–end</b><span>Product mindset</span></div>
-            <div class="fact"><b>Global</b><span>Perspective & ambition</span></div>
+            <div class="fact"><b>5+</b><span>Websites developed for clients</span></div>
+            <div class="fact"><b>3+</b><span>Applications built</span></div>
+            <div class="fact"><b>100+</b><span>Students served through Uni Study China</span></div>
           </div>
         </div>
       </div>
@@ -212,28 +256,39 @@
     <section class="work" id="work">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><div class="kicker">02 / Selected work</div><h2>Ideas, made real.</h2></div>
-          <p class="section-intro">A closer look at a product I'm building and the thinking behind it. More work will be added as projects are ready to share.</p>
+          <div><div class="kicker">02 / Selected work</div><h2>Things I've built<br>and businesses I've grown.</h2></div>
+          <p class="section-intro">A selection of software products, client work and entrepreneurial projects. Each one represents a different way I've explored an idea and turned it into practical work.</p>
         </div>
-        <article class="project-card reveal">
-          <div class="project-info">
-            <div class="project-index">FEATURED PROJECT / 001</div>
-            <h3>TeaBuzz<span style="color:#ed777c">.</span></h3>
-            <p>A social platform designed for university and college students. TeaBuzz brings campus communities, conversations, study connections, events, and student life into one place.</p>
-            <div class="project-pills"><span>Flutter</span><span>Supabase</span><span>Product development</span><span>Cloud infrastructure</span></div>
-            <a class="text-link" href="https://teabuzz.org/" target="_blank" rel="noopener">Visit teabuzz.org</a>
-          </div>
-          <div class="project-visual">
-            <div class="app-window">
-              <div class="window-top"><i></i><i></i><i></i></div>
-              <div class="app-brand">tea<span>BUZZ</span></div>
-              <div class="app-line short"></div><div class="app-line"></div>
-              <div class="app-post"><b></b><span></span><span></span></div>
-              <div class="app-post"><b style="background:#f2d9a6;width:32%"></b><span></span><span></span></div>
-            </div>
-            <div class="project-stamp">BUILT FOR STUDENT LIFE</div>
-          </div>
-        </article>
+
+        <div class="work-group-label reveal"><span>01 / SOFTWARE & DIGITAL PRODUCTS</span><i></i></div>
+        <div class="portfolio-grid">
+          <article class="portfolio-card portfolio-featured reveal">
+            <div class="portfolio-art teabuzz-art"><span class="portfolio-number">01</span><div class="portfolio-wordmark">tea<span>BUZZ</span><b>®</b></div><div class="portfolio-art-caption">YOUR CAMPUS. YOUR PEOPLE. YOUR BUZZ.</div></div>
+            <div class="portfolio-copy"><div class="portfolio-type">FOUNDER · PRODUCT DESIGN · DEVELOPMENT</div><h3>TeaBuzz</h3><p>A social platform designed for university and college students. I took TeaBuzz from an idea to a live product, building its mobile experience, backend, communities and features for student life.</p><div class="project-pills"><span>Flutter</span><span>Supabase</span><span>Product development</span></div><div class="portfolio-meta"><span>1,000+ registered users <small>as of 11 Dec 2026</small></span><a class="text-link" href="https://teabuzz.org/" target="_blank" rel="noopener">Explore TeaBuzz</a></div></div>
+          </article>
+
+          <article class="portfolio-card reveal delay-1">
+            <div class="portfolio-art transfer-art"><span class="portfolio-number">02</span><div class="portfolio-monogram">BT<span>.</span></div><div class="portfolio-art-caption">BLACKISH TRANSFER</div></div>
+            <div class="portfolio-copy"><div class="portfolio-type">APPLICATION · DIGITAL PRODUCT</div><h3>Blackish Transfer</h3><p>A digital product developed under the Blackish Technologies umbrella, forming part of my work building practical software beyond client websites.</p><div class="project-pills"><span>Application development</span><span>Product building</span></div></div>
+          </article>
+
+          <article class="portfolio-card reveal delay-2">
+            <div class="portfolio-art spotly-art"><span class="portfolio-number">03</span><div class="portfolio-monogram">spotly<span>.</span></div><div class="portfolio-art-caption">A DIGITAL PRODUCT BY KAYDE</div></div>
+            <div class="portfolio-copy"><div class="portfolio-type">APPLICATION · DIGITAL PRODUCT</div><h3>Spotly</h3><p>Another application I've built as part of a growing portfolio of digital products and experiments in turning ideas into working software.</p><div class="project-pills"><span>Application development</span><span>Digital product</span></div></div>
+          </article>
+
+          <article class="portfolio-card reveal">
+            <div class="portfolio-art web-art"><span class="portfolio-number">04</span><div class="web-art-lines"><i></i><i></i><i></i><b></b></div><div class="portfolio-art-caption">WEB DESIGN & DEVELOPMENT</div></div>
+            <div class="portfolio-copy"><div class="portfolio-type">CLIENT WORK · WEB DEVELOPMENT</div><h3>Websites for clients</h3><p>I've designed and developed more than five websites for clients, alongside websites for my own projects. The work spans building clear online identities and responsive web experiences.</p><div class="project-pills"><span>HTML & CSS</span><span>JavaScript</span><span>Responsive design</span></div><div class="portfolio-meta"><span>5+ websites delivered</span></div></div>
+          </article>
+        </div>
+
+        <div class="work-group-label ventures-label reveal"><span>02 / ENTREPRENEURIAL VENTURES</span><i></i></div>
+        <div class="venture-grid">
+          <article class="venture-card reveal"><div class="venture-top"><span>EDUCATION · INTERNATIONAL</span><b>05</b></div><h3>Uni Study China</h3><p>An education consultancy initiative I've been involved in, helping connect students with study opportunities in China.</p><div class="venture-proof">100+ <span>students served</span></div></article>
+          <article class="venture-card reveal delay-1"><div class="venture-top"><span>INTERNATIONAL TRADE</span><b>06</b></div><h3>China ↔ Zimbabwe</h3><p>Phone trading between China and Zimbabwe, giving me hands-on exposure to cross-border business and trade.</p><div class="venture-proof">CROSS-BORDER <span>business activity</span></div></article>
+        </div>
+        <p class="work-footnote reveal">Blackish Technologies is the umbrella behind my technology and digital initiatives.</p>
       </div>
     </section>
 
