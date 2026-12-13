@@ -1,13 +1,285 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Developer Portfolio</title>
+  <meta name="theme-color" content="#f8fbff">
+  <meta name="description" content="Kudakwashe Kayde Dhani — software developer and product builder creating thoughtful digital experiences.">
+  <title>Kayde Dhani — Software Developer & Product Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#10243a;--muted:#62758a;--blue:#56b8ed;--blue-deep:#147fbd;--red:#e6535d;--purple:#8066c9;--gold:#c99b42;--paper:#f8fbff;--line:#e3edf5;--white:#fff;--max:1160px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    ::selection{background:#bce8fb;color:#10243a}
+    .noise{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .topline{height:4px;background:linear-gradient(90deg,var(--blue) 0 62%,var(--red) 62% 82%,var(--purple) 82% 93%,var(--gold) 93%)}
+    header{position:sticky;top:0;z-index:20;background:rgba(248,251,255,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(221,234,244,.8)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.7px}
+    .brand-mark{height:35px;width:35px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;letter-spacing:-1px;position:relative;overflow:hidden}
+    .brand-mark:after{content:"";position:absolute;width:24px;height:4px;background:var(--blue);bottom:0;right:0;transform:rotate(-45deg) translate(2px,-3px)}
+    .navlinks{display:flex;align-items:center;gap:32px;font-size:13px;font-weight:600;color:#52677b}
+    .navlinks a{transition:color .2s}.navlinks a:hover{color:var(--blue-deep)}
+    .nav-cta{padding:11px 17px;border:1px solid #c9dbe9;border-radius:7px;color:var(--ink)!important}
+    .nav-cta:hover{background:var(--ink);color:#fff!important;border-color:var(--ink)}
+    .menu-btn{display:none;background:none;border:0;color:var(--ink);padding:8px}
+    .hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding:88px 0 100px;position:relative}
+    .hero:before{content:"";position:absolute;width:570px;height:570px;border-radius:50%;background:radial-gradient(circle,rgba(117,205,246,.16),rgba(117,205,246,0) 68%);right:-180px;top:15px;pointer-events:none}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--blue-deep);font:500 11px "DM Mono",monospace;letter-spacing:1.5px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:1px;background:var(--red)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:800 clamp(48px,6.2vw,78px)/1.04 Manrope,sans-serif;letter-spacing:-4.8px;margin:25px 0 23px;max-width:650px}
+    h1 .blue{color:var(--blue-deep)}
+    h1 .underline{position:relative;white-space:nowrap}
+    h1 .underline:after{content:"";position:absolute;height:9px;background:rgba(86,184,237,.24);left:0;right:0;bottom:1px;z-index:-1;transform:rotate(-1.5deg)}
+    .hero-copy{max-width:530px;color:#607489;font-size:17px;line-height:1.85;margin-bottom:32px}
+    .actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:7px;font-size:13px;font-weight:700;transition:transform .25s,box-shadow .25s,background .25s}
+    .btn:hover{transform:translateY(-3px)}
+    .btn-primary{background:var(--ink);color:#fff;box-shadow:0 8px 22px rgba(16,36,58,.13)}
+    .btn-primary:hover{background:#1b3b5a;box-shadow:0 12px 28px rgba(16,36,58,.2)}
+    .btn-secondary{border:1px solid #d5e3ee;background:#fff;color:var(--ink)}
+    .btn-secondary:hover{border-color:var(--blue);box-shadow:0 8px 20px rgba(41,133,184,.09)}
+    .arrow{font-size:17px;line-height:10px}
+    .availability{display:flex;align-items:center;gap:9px;margin-top:38px;color:#718397;font-size:12px}
+    .pulse{width:8px;height:8px;border-radius:50%;background:#42b883;box-shadow:0 0 0 5px rgba(66,184,131,.12)}
+    .hero-art{position:relative;min-height:470px;display:grid;place-items:center}
+    .orbit{position:absolute;border:1px solid #d9eaf5;border-radius:50%;width:430px;height:430px;animation:spin 34s linear infinite}
+    .orbit:before,.orbit:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--red);top:48px;left:66px}
+    .orbit:after{background:var(--gold);top:auto;left:auto;bottom:48px;right:68px;width:7px;height:7px}
+    .orbit.two{width:345px;height:345px;border-style:dashed;border-color:#d4e4ef;animation:spin 45s linear infinite reverse}
+    .orbit.two:before{background:var(--purple);top:50%;left:-4px}
+    .portrait-card{width:min(340px,78%);height:390px;background:linear-gradient(145deg,#e5f5fd,#c7e9f8 55%,#f1f8fc);border:1px solid #d4eaf5;border-radius:170px 170px 18px 18px;position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(58,135,175,.13);display:flex;align-items:flex-end;justify-content:center}
+    .portrait-card:before{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(20,127,189,.2);border-radius:50%;top:35px;left:50%;transform:translateX(-50%)}
+    .portrait-card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(20,127,189,.15);border-radius:50%;top:65px;left:50%;transform:translateX(-50%)}
+    .monogram{position:relative;z-index:2;font:800 132px/.9 Manrope,sans-serif;letter-spacing:-14px;color:#fff;text-shadow:0 7px 35px rgba(20,127,189,.22);margin:0 26px 63px 0}
+    .portrait-caption{position:absolute;z-index:3;bottom:18px;left:0;right:0;text-align:center;font:11px "DM Mono",monospace;letter-spacing:2px;color:#387da4}
+    .float-tag{position:absolute;background:#fff;border:1px solid #e3edf4;box-shadow:0 12px 30px rgba(30,68,95,.09);border-radius:9px;padding:12px 15px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:9px;animation:float 5s ease-in-out infinite}
+    .float-tag small{display:block;color:#8b9bab;font:10px "DM Mono",monospace;font-weight:400;margin-top:3px}
+    .tag-dot{width:8px;height:8px;border-radius:2px;background:var(--blue)}
+    .tag-one{top:75px;right:0}.tag-two{bottom:85px;left:-8px;animation-delay:-2.5s}.tag-two .tag-dot{background:var(--red)}
+    .side-note{position:absolute;right:-20px;bottom:22px;writing-mode:vertical-rl;font:10px "DM Mono",monospace;letter-spacing:2px;color:#91a4b5}
+    .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+    .strip-inner{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .strip-label{font:10px "DM Mono",monospace;letter-spacing:1.5px;color:#91a3b3;text-transform:uppercase}
+    .stack{display:flex;align-items:center;gap:30px;flex-wrap:wrap;color:#5d7185;font:600 12px Manrope,sans-serif}
+    .stack span{display:flex;align-items:center;gap:8px}.stack i{width:5px;height:5px;background:var(--blue);border-radius:50%}
+    section{padding:112px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
+    .kicker{font:500 10px "DM Mono",monospace;letter-spacing:1.7px;text-transform:uppercase;color:var(--red);margin-bottom:15px}
+    h2{font:800 clamp(34px,4.2vw,49px)/1.12 Manrope,sans-serif;letter-spacing:-2.2px;margin:0}
+    .section-intro{max-width:420px;color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;align-items:start}
+    .about-aside{border-left:2px solid var(--blue);padding:8px 0 8px 24px}
+    .about-aside strong{font:700 24px Manrope,sans-serif;letter-spacing:-.8px;display:block;margin-bottom:9px}
+    .about-aside span{font:11px "DM Mono",monospace;color:#8294a5}
+    .about-text{font-size:17px;line-height:1.9;color:#5d7185}
+    .about-text p{margin-bottom:20px}
+    .about-text strong{color:var(--ink);font-weight:700}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+    .fact{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px}
+    .fact b{font:800 23px Manrope,sans-serif;display:block;letter-spacing:-1px}
+    .fact span{font-size:11px;color:#8192a3;display:block;margin-top:5px}
+    .work{background:#10243a;color:#fff;position:relative;overflow:hidden}
+    .work:before{content:"";position:absolute;width:600px;height:600px;border:1px solid rgba(135,203,237,.1);border-radius:50%;right:-180px;top:-260px;box-shadow:0 0 0 65px rgba(135,203,237,.025),0 0 0 130px rgba(135,203,237,.02)}
+    .work .kicker{color:#ef9a9e}.work .section-intro{color:#a9bac9}.work h2{color:#fff}
+    .project-card{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:370px;background:#18344f;border:1px solid rgba(208,231,247,.13);border-radius:13px;overflow:hidden}
+    .project-info{padding:45px;display:flex;flex-direction:column;align-items:flex-start}
+    .project-index{font:11px "DM Mono",monospace;color:#8ba8bf;letter-spacing:1px;margin-bottom:34px}
+    .project-info h3{font:800 38px Manrope,sans-serif;letter-spacing:-1.8px;margin-bottom:14px}
+    .project-info p{color:#b0c0ce;line-height:1.8;font-size:14px;max-width:440px}
+    .project-pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 28px}
+    .project-pills span{font:10px "DM Mono",monospace;color:#c4d5e2;border:1px solid rgba(211,230,243,.2);border-radius:4px;padding:7px 9px}
+    .text-link{font-size:12px;font-weight:700;color:#8ed7fa;display:inline-flex;align-items:center;gap:9px;margin-top:auto}
+    .project-visual{position:relative;display:grid;place-items:center;background:linear-gradient(145deg,#dff4ff,#a9ddf4);overflow:hidden;min-height:350px}
+    .project-visual:before{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(20,127,189,.2);border-radius:50%;box-shadow:0 0 0 40px rgba(255,255,255,.13),0 0 0 80px rgba(255,255,255,.12)}
+    .app-window{position:relative;width:270px;height:220px;background:#fff;border-radius:12px;box-shadow:0 25px 50px rgba(23,91,130,.22);transform:rotate(-5deg);padding:16px;animation:float 6s ease-in-out infinite}
+    .window-top{display:flex;gap:4px;margin-bottom:15px}.window-top i{width:6px;height:6px;border-radius:50%;background:#e5edf3}
+    .app-brand{font:800 18px Manrope,sans-serif;color:#18344f;letter-spacing:-1px;margin-bottom:13px}.app-brand span{color:#e6535d}
+    .app-line{height:7px;border-radius:4px;background:#edf3f7;margin:8px 0;width:70%}.app-line.short{width:42%}
+    .app-post{border:1px solid #edf1f4;border-radius:7px;padding:9px;margin-top:13px}.app-post b{display:block;width:45%;height:6px;border-radius:4px;background:#b6e3f8;margin-bottom:8px}.app-post span{display:block;height:5px;width:80%;border-radius:4px;background:#edf3f7;margin:5px 0}
+    .app-post span:last-child{width:55%}
+    .project-stamp{position:absolute;right:28px;bottom:27px;font:10px "DM Mono",monospace;letter-spacing:1px;color:#367fa5}
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .skill-card{padding:25px 24px 27px;border:1px solid var(--line);background:#fff;border-radius:9px;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .skill-card:hover{transform:translateY(-5px);border-color:#b5dff3;box-shadow:0 16px 35px rgba(35,105,145,.07)}
+    .skill-no{font:10px "DM Mono",monospace;color:var(--blue-deep);margin-bottom:22px}
+    .skill-card h3{font:700 17px Manrope,sans-serif;margin-bottom:9px}
+    .skill-card p{font-size:12px;line-height:1.7;color:#75889a;margin:0}
+    .skill-rule{height:2px;width:30px;background:var(--red);margin-top:23px}
+    .journey{background:#eff7fc}
+    .timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .timeline-item{background:#fff;border:1px solid #e0edf5;border-radius:9px;padding:25px 27px;display:flex;gap:18px}
+    .timeline-mark{flex:0 0 9px;width:9px;height:9px;background:var(--gold);border-radius:50%;margin-top:7px;box-shadow:0 0 0 5px #fbf4e7}
+    .timeline-item h3{font:700 15px Manrope,sans-serif;margin-bottom:6px}
+    .timeline-item p{font-size:12px;color:#75889a;line-height:1.7;margin:0}
+    .contact{padding:120px 0 110px;position:relative;overflow:hidden}
+    .contact-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:65px;display:flex;align-items:center;justify-content:space-between;gap:35px;position:relative;overflow:hidden}
+    .contact-panel:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #e2f0f8;border-radius:50%;right:170px;top:-180px;box-shadow:0 0 0 35px #f7fbfe,0 0 0 70px #fbfdff}
+    .contact-panel h2{max-width:530px;margin-bottom:15px}
+    .contact-panel p{color:var(--muted);font-size:14px;margin:0}
+    .contact-actions{position:relative;z-index:2;flex-shrink:0}
+    footer{border-top:1px solid var(--line);padding:25px 0}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;color:#8798a8;font-size:11px}
+    .footer-links{display:flex;gap:22px}.footer-links a:hover{color:var(--blue-deep)}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .delay-1{transition-delay:.12s}.delay-2{transition-delay:.24s}.delay-3{transition-delay:.36s}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(-3deg)}}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:25px;padding:75px 0 65px}.hero-art{min-height:430px}.hero:before{right:-280px}.about-grid{gap:35px}.project-info{padding:32px}.contact-panel{padding:45px}.navlinks{gap:19px}}
+    @media(max-width:650px){.wrap{width:min(100% - 36px,var(--max))}nav{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 24px 25px;background:#f8fbff;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:19px}.navlinks.open{display:flex}.hero{padding-top:62px;min-height:auto}h1{font-size:51px;letter-spacing:-3.3px}.hero-copy{font-size:15px}.hero-art{min-height:390px}.orbit{width:350px;height:350px}.orbit.two{width:285px;height:285px}.portrait-card{height:335px}.monogram{font-size:110px}.tag-one{right:-2px;top:55px}.tag-two{left:-2px;bottom:55px}.side-note{right:-8px}.strip-inner{padding:20px 0;align-items:flex-start;flex-direction:column;gap:13px}.stack{gap:13px 20px}.stack span{font-size:11px}section{padding:78px 0}.section-head{display:block;margin-bottom:32px}.section-intro{margin-top:17px}.about-grid{grid-template-columns:1fr;gap:25px}.about-text{font-size:15px}.facts{gap:8px}.fact{padding:13px}.fact b{font-size:19px}.fact span{font-size:10px}.project-card{grid-template-columns:1fr}.project-info{padding:28px;min-height:360px}.project-info h3{font-size:33px}.project-visual{min-height:300px}.skills-grid{grid-template-columns:1fr 1fr;gap:10px}.skill-card{padding:19px 16px}.skill-card h3{font-size:15px}.timeline{grid-template-columns:1fr}.contact{padding:78px 0}.contact-panel{padding:33px 25px;display:block}.contact-panel h2{font-size:35px}.contact-actions{margin-top:25px}.contact-panel:after{right:-160px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{gap:17px}}
+    @media(max-width:390px){h1{font-size:45px}.skills-grid{grid-template-columns:1fr}.hero-art{transform:scale(.94);margin:0 -12px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
 </head>
 <body>
-  <h1>Hello, I'm a Software Developer.</h1>
-  <p>Welcome to my personal portfolio.</p>
+  <div class="noise"></div>
+  <div class="topline"></div>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home" aria-label="Kayde home"><span class="brand-mark">KD</span><span>Kayde Dhani<span style="color:var(--red)">.</span></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="navlinks" id="navLinks">
+        <a href="#about">About</a><a href="#work">Selected work</a><a href="#skills">Expertise</a><a href="#journey">Journey</a><a class="nav-cta" href="#contact">Let's talk <span class="arrow">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow reveal">Software developer · Product builder</div>
+        <h1 class="reveal delay-1">I turn ideas into <span class="blue">digital</span> <span class="underline">experiences.</span></h1>
+        <p class="hero-copy reveal delay-2">I'm Kudakwashe Kayde Dhani — a software developer and founder who enjoys building useful products, solving real problems, and bringing thoughtful ideas to life through technology.</p>
+        <div class="actions reveal delay-3">
+          <a class="btn btn-primary" href="#work">Explore my work <span class="arrow">↗</span></a>
+          <a class="btn btn-secondary" href="#contact">Get in touch</a>
+        </div>
+        <div class="availability reveal delay-3"><span class="pulse"></span> Open to meaningful collaborations</div>
+      </div>
+      <div class="hero-art reveal delay-2" aria-label="Kayde Dhani monogram artwork">
+        <div class="orbit"></div><div class="orbit two"></div>
+        <div class="portrait-card"><div class="monogram">KD</div><div class="portrait-caption">BUILD WITH PURPOSE · 2026</div></div>
+        <div class="float-tag tag-one"><span class="tag-dot"></span><span>Product thinking<small>IDEA → IMPACT</small></span></div>
+        <div class="float-tag tag-two"><span class="tag-dot"></span><span>Full-cycle building<small>DESIGN · DEVELOP · SHIP</small></span></div>
+        <div class="side-note">CURIOUS BY NATURE — BUILDER BY CHOICE</div>
+      </div>
+    </section>
+
+    <div class="strip">
+      <div class="wrap strip-inner">
+        <div class="strip-label">Tools I work with</div>
+        <div class="stack"><span><i></i>Flutter & Dart</span><span><i></i>Supabase</span><span><i></i>Cloudflare</span><span><i></i>JavaScript</span><span><i></i>Git & GitHub</span></div>
+      </div>
+    </div>
+
+    <section class="wrap" id="about">
+      <div class="section-head reveal">
+        <div><div class="kicker">01 / A little about me</div><h2>Curiosity is where<br>good work begins.</h2></div>
+        <p class="section-intro">I care about the details behind a product — the problem it solves, the people who use it, and the experience it leaves them with.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-aside reveal"><strong>Think clearly.<br>Build deliberately.</strong><span>MY APPROACH TO TECHNOLOGY</span></div>
+        <div class="about-text reveal delay-1">
+          <p>I'm a <strong>Computer Science undergraduate</strong> with a strong interest in software development, entrepreneurship, and building products from the ground up.</p>
+          <p>As the founder and developer of <strong>TeaBuzz</strong>, a student-focused social platform, I've been involved in turning an idea into a live product — from application development and backend integration to releases, infrastructure, and user growth.</p>
+          <p>I'm especially interested in the space where technology meets people: creating digital tools that feel considered, work reliably, and make a practical difference.</p>
+          <div class="facts">
+            <div class="fact"><b>01</b><span>Live product founded</span></div>
+            <div class="fact"><b>End–to–end</b><span>Product mindset</span></div>
+            <div class="fact"><b>Global</b><span>Perspective & ambition</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">02 / Selected work</div><h2>Ideas, made real.</h2></div>
+          <p class="section-intro">A closer look at a product I'm building and the thinking behind it. More work will be added as projects are ready to share.</p>
+        </div>
+        <article class="project-card reveal">
+          <div class="project-info">
+            <div class="project-index">FEATURED PROJECT / 001</div>
+            <h3>TeaBuzz<span style="color:#ed777c">.</span></h3>
+            <p>A social platform designed for university and college students. TeaBuzz brings campus communities, conversations, study connections, events, and student life into one place.</p>
+            <div class="project-pills"><span>Flutter</span><span>Supabase</span><span>Product development</span><span>Cloud infrastructure</span></div>
+            <a class="text-link" href="https://teabuzz.org/" target="_blank" rel="noopener">Visit teabuzz.org <span class="arrow">↗</span></a>
+          </div>
+          <div class="project-visual">
+            <div class="app-window">
+              <div class="window-top"><i></i><i></i><i></i></div>
+              <div class="app-brand">tea<span>BUZZ</span></div>
+              <div class="app-line short"></div><div class="app-line"></div>
+              <div class="app-post"><b></b><span></span><span></span></div>
+              <div class="app-post"><b style="background:#f2d9a6;width:32%"></b><span></span><span></span></div>
+            </div>
+            <div class="project-stamp">BUILT FOR STUDENT LIFE</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="skills">
+      <div class="section-head reveal">
+        <div><div class="kicker">03 / Skills & expertise</div><h2>Tools are only part<br>of the craft.</h2></div>
+        <p class="section-intro">A practical mix of engineering, product development, and the ability to take an idea through to a working release.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card reveal"><div class="skill-no">01 — ENGINEERING</div><h3>App development</h3><p>Building cross-platform mobile experiences with Flutter and Dart, with attention to usability and maintainability.</p><div class="skill-rule"></div></article>
+        <article class="skill-card reveal delay-1"><div class="skill-no">02 — BACKEND</div><h3>Backend & data</h3><p>Working with Supabase, database structures, authentication, APIs, and application data flows.</p><div class="skill-rule" style="background:var(--purple)"></div></article>
+        <article class="skill-card reveal delay-2"><div class="skill-no">03 — WEB</div><h3>Web technologies</h3><p>Creating responsive web experiences with HTML, CSS, JavaScript, and modern deployment workflows.</p><div class="skill-rule" style="background:var(--gold)"></div></article>
+        <article class="skill-card reveal"><div class="skill-no">04 — INFRASTRUCTURE</div><h3>Cloud & deployment</h3><p>Deploying and maintaining projects with Cloudflare, object storage, DNS, and hosting services.</p><div class="skill-rule" style="background:var(--purple)"></div></article>
+        <article class="skill-card reveal delay-1"><div class="skill-no">05 — WORKFLOW</div><h3>Version control</h3><p>Using Git and GitHub to manage source code, releases, collaboration, and iterative improvements.</p><div class="skill-rule"></div></article>
+        <article class="skill-card reveal delay-2"><div class="skill-no">06 — PRODUCT</div><h3>Product thinking</h3><p>Connecting user needs, feature decisions, launch planning, and feedback to build more useful products.</p><div class="skill-rule" style="background:var(--gold)"></div></article>
+      </div>
+    </section>
+
+    <section class="journey" id="journey">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">04 / The journey</div><h2>Learning by building.</h2></div>
+          <p class="section-intro">My path combines formal computer science study with hands-on experience bringing a product to life.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal"><span class="timeline-mark"></span><div><h3>Computer Science</h3><p>Undergraduate studies, developing a foundation in computing, software, and problem-solving.</p></div></article>
+          <article class="timeline-item reveal delay-1"><span class="timeline-mark" style="background:var(--blue)"></span><div><h3>Founder & Developer — TeaBuzz</h3><p>Taking a student social platform from concept to international launch, and continuing to develop its product and community.</p></div></article>
+          <article class="timeline-item reveal delay-2"><span class="timeline-mark" style="background:var(--purple)"></span><div><h3>Product, infrastructure & growth</h3><p>Expanding practical experience across application releases, backend services, hosting, and product outreach.</p></div></article>
+          <article class="timeline-item reveal delay-3"><span class="timeline-mark" style="background:var(--red)"></span><div><h3>What's next</h3><p>Continuing to learn, collaborate, and build technology with purpose and a global outlook.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div><div class="kicker">05 / Get in touch</div><h2>Have a good idea?<br>Let's make it happen.</h2><p>For collaborations, opportunities, or a conversation about building something meaningful.</p></div>
+          <div class="contact-actions"><a class="btn btn-primary" href="mailto:blackishtechnologies@gmail.com">Start a conversation <span class="arrow">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Kayde Dhani. Built with intention.</span><div class="footer-links"><a href="https://github.com/bjknk" target="_blank" rel="noopener">GitHub ↗</a><a href="https://instagram.com/the_realkayde" target="_blank" rel="noopener">Instagram ↗</a><a href="mailto:blackishtechnologies@gmail.com">Email ↗</a></div></div></footer>
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
 </body>
 </html>
